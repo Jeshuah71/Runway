@@ -1,0 +1,62 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Runway";
+}
+
+<div class="container mt-5">
+    <h1>Runway</h1>
+    <p class="text-muted">Airport Landing Priority Simulator</p>
+
+    @* Display the aircraft queue *@
+    <table class="table table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Position</th>
+                <th>Flight</th>
+                <th>Remaining Fuel</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @{ int position = 1; }
+
+            @foreach (var aircraft in Model.Aircrafts)
+            {
+                <tr>
+                    <td>@(position++)</td>
+                    <td>@aircraft.FlightNumber</td>
+                    <td>@aircraft.FuelMinutes min</td>
+                    <td>
+                        @if (aircraft.IsEmergency)
+                        {
+                            <span class="badge bg-danger">
+                                Emergency
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success">
+                                Normal
+                            </span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    @* Execute the sorting algorithm *@
+    <form method="post">
+        <button type="submit" class="btn btn-primary">
+            Calculate Landing Order
+        </button>
+
+        <a asp-page="/Index" class="btn btn-outline-secondary">
+            Reset
+        </a>
+    </form>
+</div>
+
+
